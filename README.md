@@ -1,95 +1,98 @@
-All of the source code to this product is available under agpl-v3 Copyright© 2023 谈翰文
+# Trinity · 博客 / 视频 / 商城三合一系统
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public
-License as published by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+[English](README.en.md)
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU Affero General Public License for more details.
+Trinity 是基于 Spring Boot 的多模块 Java Web 项目，将博客、视频播放和购物系统组织在一起，并使用 RabbitMQ 实现简单聊天室演示。各功能模块独立组织，公共逻辑放在 commons 模块中。
 
-    You should have received a copy of the GNU Affero General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+## 功能
 
-# Trinity
+- **博客：** 注册与登录、文章管理、标签、分类、评论、Markdown 富文本，支持插入图片和视频。
+- **视频：** 使用 Artplayer 播放 MP4、OGG、WebM 等格式；提供速度调节、画面截图、镜像翻转及下载功能。视频上传与管理模块位于 video。
+- **商城：** 商品详情、数量选择、购物车、订单管理，以及支付宝沙箱支付演示。原设计在确认购物车商品后生成订单总金额并跳转至沙箱支付页；不等同于正式支付系统。
+- **聊天室：** 基于 RabbitMQ 的消息功能演示。
 
-#### 介绍
-一个使用SpringBoot制作的微服务化的博客、视频网站、购物网站三合一系统。
-同时使用rabbitMq构建了一个简单的聊天室功能DEMO。
+## 模块与技术
 
-注意！本项目代码使用AGPL V3协议开源，如若修改本项目请继续保持开源。
+| 模块 | 用途 |
+| --- | --- |
+| [commons/](commons/) | 公共模型与依赖 |
+| [main/](main/) | 博客、文章、评论、消息等 |
+| [shop/](shop/) | 商城、购物车、订单与支付沙箱 |
+| [video/](video/) | 视频上传、播放、下载与管理 |
+| [pom.xml](pom.xml) | Maven 父工程与依赖配置 |
 
-如果你觉得这个DEMO还不错，欢迎加我QQ（2183720260）。
+前端：Bootstrap、Semantic UI、Editor.md、Artplayer、tocbot、Typo.css、Prism、H-ui、Font Awesome、animate.css。  
+后端：Java（原项目使用 IBM Semeru Runtimes）、Spring Boot、Thymeleaf、MyBatis、MariaDB、Redis、RabbitMQ、Apache Shiro、Druid、PageHelper、Lombok、Fastjson、CommonMark、Apache Maven 和支付宝沙箱。
 
-当然，如果愿意，可以请我喝杯咖啡，非常感谢。
-![咖啡](11dce27819c59ed7c0114e26ae53510.jpg)
+## 开发与运行
 
-#### 开发使用技术
-##### 前端技术
-Bootstrap	
-Semantic UI	
-editormd	
-Artplayer	
-tocbot	
-Typo.css	
-Prism	
-Hui	
-FontAwesome文字图标	
-animate.css	
-##### 后端技术	
-Mybatis 架构	
-MariaDB 数据库	
-IBM Semeru Runtimes	
-Redis 缓存	
-RabbitMQ 消息队列	
-Apache Shiro 安全框架	
-支付宝沙箱	
-Druid 数据源	
-PageHelper 分页系统	
-Lombok	
-Alibaba Fastjson	
-Commonmark 解析器	
-Apache Maven 架构	
-Thymeleaf 模板	
-SpringBoot框架	
+父工程由 Maven 管理，编译配置目标为 Java 8；部分子模块依赖可能需要更新的运行环境。请以 [pom.xml](pom.xml) 和各模块 POM 的兼容性为准。仓库提供 Maven Wrapper。
 
-本项目参考自[简而美的个人博客系统](https://gitee.com/dreamchasers/myblog)
-##### 注册界面
+1. 在独立开发环境安装兼容 JDK 与 Maven。
+2. 按各模块的应用配置准备独立 MariaDB、Redis、RabbitMQ 等服务，支付使用自己的沙箱配置；不要使用仓库中遗留的账号、数据库或真实支付凭据。
+3. 可从仓库根目录尝试 `mvn verify` 检查父工程及子模块。
+4. 入口类为 main 模块的 `TrinityMainApplication`、shop 的 `TrinityShopApplication` 和 video 的 `TrinityVideoApplication`。构建与启动时应逐个检查模块和其依赖服务，而非假定所有模块均可直接启动。
+
+原 README 记录过 Shiro 与多轮 SHA-256 处理的认证方案；这不构成当前密码安全性证明，实际部署需要重新评估认证、数据存储和支付安全。未在本次文档整理中运行真实数据库、支付或对外服务。
+
+## 截图
+
+<details><summary>展开查看原项目界面</summary>
+
+### 注册界面
+
 ![注册界面](%E5%9B%BE%E7%89%87.png)
 
-使用Shiro安全框架对密码进行加密处理。首先，用随机字符串混淆用户名，然后用SHA-256算法对混淆后的用户名进行七次加密，以保证密码的高度安全。
+### 登录界面
 
-##### 登录界面
 ![登录界面](%E5%9B%BE%E7%89%872.png)
-##### 博客界面
-![博客界面](%E5%9B%BE%E7%89%873.png)
-##### 文章界面
+
+### 博客首页
+
+![博客首页](%E5%9B%BE%E7%89%873.png)
+
+### 文章界面
+
 ![文章界面](%E5%9B%BE%E7%89%8711.png)
 
-支持插入图片，视频，同时可使用MARKDOWN。
+### 视频播放
 
-##### 视频播放
 ![视频播放](%E5%9B%BE%E7%89%874.png)
 
-该模块基于Artplay前端插件实现，支持MP4、OGG、WEBM格式视频的播放，同时提供视频的播放速度调整、视频截图、视频画面镜像反转的可选功能。同时在视频播放页中提供了视频的下载功能。
+### 商品购买
 
-##### 商品购买
 ![商品购买](%E5%9B%BE%E7%89%875.png)
 
-该模块基于支付宝沙箱构成，在商品详情页面，用户可以选择商品的数量并将其加入购物车，之后将跳转至购物车页面，在此页面中用户可以选择要结账的商品进行结账，点击结账按钮后，前端会将用户选择的商品计入商品订单总表，统计其总计金额并将其传入支付宝沙箱提供的支付api，之后将跳转至支付宝沙箱的支付页面。
+### 评论区
 
-##### 评论区
 ![评论区](%E5%9B%BE%E7%89%8712.png)
-##### 聊天室
+
+### 聊天室
+
 ![聊天室](%E5%9B%BE%E7%89%876.png)
-##### 购物车
+
+### 购物车
+
 ![购物车](%E5%9B%BE%E7%89%877.png)
-##### 订单管理
+
+### 订单管理
+
 ![订单管理](%E5%9B%BE%E7%89%8713.png)
-##### 视频管理
+
+### 视频管理
+
 ![视频管理](%E5%9B%BE%E7%89%8710.png)
-##### 文章管理
+
+### 文章管理
+
 ![文章管理](%E5%9B%BE%E7%89%879.png)
 
-其余说明将会在稍后补充
+</details>
+
+## 鸣谢与许可
+
+本项目参考 [简而美的个人博客系统](https://gitee.com/dreamchasers/myblog)。
+
+All of the source code to this product is available under AGPL-v3. Copyright © 2023 谈翰文. 许可证见 [LICENSE](LICENSE)（AGPL-3.0 或后续版本）；修改后向网络用户提供服务时，应遵循许可证要求。
+
+原 README 的交流与支持信息保留在历史版本，项目维护请优先通过 GitHub Issues。
