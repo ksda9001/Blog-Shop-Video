@@ -89,8 +89,22 @@ The original README describes Shiro and repeated SHA-256 processing for authenti
 
 </details>
 
+## Local module integration path
+
+```bash
+mvn -version
+mvn verify
+```
+
+Prepare a dedicated test MariaDB and Redis first; the blog messaging demo also uses RabbitMQ. [main settings](main/src/main/resources/application.properties), [video settings](video/src/main/resources/application.properties) and [shop settings](shop/src/main/resources/application.properties) contain connection properties such as `spring.datasource.druid.*`. Replace those locally with settings for your own isolated services. If the required schema is not known, never connect to a historical business database just to see if it works.
+
+The checked-in default ports are main (8080), video (8081), shop (8082). Start each module's Spring Boot main class in an IDE, wait for successful startup logs, and then visit its local port. Check the blog home and article views first, use a small video you own for the video module, and validate cart/order behavior before considering a separate payment sandbox. Each module should respond and connect to its configured services; those flows were not executed here.
+
+For Java class-version or dependency errors, compare the parent POM's compilation target with runtime requirements. For a port conflict, change the local `server.port` and check inter-module links accordingly.
+
 ## Credits and license
 
 Inspired by [简而美的个人博客系统](https://gitee.com/dreamchasers/myblog).
 
 See [LICENSE](LICENSE) for AGPL-3.0 or later. The original 2023 copyright notice remains in the [Chinese README](README.md). Network deployment of modified versions must comply with the applicable license terms.
+

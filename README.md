@@ -89,6 +89,19 @@ Trinity 是基于 Spring Boot 的多模块 Java Web 项目，将博客、视频�
 
 </details>
 
+## 本地模块联调路线
+
+```bash
+mvn -version
+mvn verify
+```
+
+构建前先准备独立测试 MariaDB、Redis；博客消息功能还使用 RabbitMQ。各模块的 [main 配置](main/src/main/resources/application.properties)、[video 配置](video/src/main/resources/application.properties)、[shop 配置](shop/src/main/resources/application.properties) 中有 `spring.datasource.druid.*` 等连接参数，必须在本机替换为新测试实例的值。若未掌握所需表结构，不要直接连接历史业务数据库。
+
+源码配置默认端口分别是 main（8080）、video（8081）、shop（8082）。从 IDE 选择各模块的 Spring Boot main 类逐个启动，等日志明确显示成功后再访问本地对应端口。例如先在 main 检查博客首页和文章界面，video 只用自己拥有的小视频测试，shop 先验证购物车及订单，再决定是否使用独立支付沙箱。预期结果是各模块分别响应并能使用其已配置的服务；此次未实测这些流程。
+
+若编译报 Java class version 或依赖不兼容，先核对父 POM 编译目标和模块实际运行要求。端口被占用时修改本地 `server.port`，并同步检查跨模块链接。
+
 ## 鸣谢与许可
 
 本项目参考 [简而美的个人博客系统](https://gitee.com/dreamchasers/myblog)。
@@ -96,3 +109,4 @@ Trinity 是基于 Spring Boot 的多模块 Java Web 项目，将博客、视频�
 All of the source code to this product is available under AGPL-v3. Copyright © 2023 谈翰文. 许可证见 [LICENSE](LICENSE)（AGPL-3.0 或后续版本）；修改后向网络用户提供服务时，应遵循许可证要求。
 
 原 README 的交流与支持信息保留在历史版本，项目维护请优先通过 GitHub Issues。
+
